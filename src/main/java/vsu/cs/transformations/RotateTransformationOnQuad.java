@@ -1,39 +1,38 @@
 package vsu.cs.transformations;
 
-import javax.vecmath.Matrix4d;
-import javax.vecmath.Point3d;
-import javax.vecmath.Quat4d;
+import math.matrix.Matrix4f;
+import math.quaternion.Quat4f;
+
 
 public class RotateTransformationOnQuad implements Transformation {
-    private final Quat4d rotation;
-
+    private final Quat4f rotation;
 
     public RotateTransformationOnQuad(Axis axis, double angle) {
         this.rotation = createRotationQuad(axis, angle);
     }
 
-    private Quat4d createRotationQuad(Axis axis, double angle) {
+    private Quat4f createRotationQuad(Axis axis, double angle) {
         switch (axis) {
             case X:
-                return new Quat4d(
-                        -Math.sin(angle/2),
+                return new Quat4f(
+                        (float) -Math.sin(angle/2),
                         0,
                         0,
-                        Math.cos(angle/2)
+                        (float) Math.cos(angle/2)
                 );
             case Y:
-                return new Quat4d(
+                return new Quat4f(
                         0,
-                        Math.sin(angle/2),
+                        (float) Math.sin(angle/2),
                         0,
-                        Math.cos(angle/2)
+                        (float) Math.cos(angle/2)
                 );
             case Z:
-                return new Quat4d(
+                return new Quat4f(
                         0,
                         0,
-                        -Math.sin(angle/2),
-                        Math.cos(angle/2)
+                        (float) -Math.sin(angle/2),
+                        (float) Math.cos(angle/2)
                 );
             default:
                 throw new IllegalArgumentException("Unknow axis:" + axis);
@@ -41,8 +40,8 @@ public class RotateTransformationOnQuad implements Transformation {
     }
 
     @Override
-    public Matrix4d getMatrix() {
-        Matrix4d matrix = new Matrix4d();
+    public Matrix4f getMatrix() {
+        Matrix4f matrix = new Matrix4f();
         matrix.set(rotation);
         return matrix;
     }
