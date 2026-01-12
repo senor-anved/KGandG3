@@ -1,13 +1,14 @@
 package vsu.cs.transformations;
 
-import javax.vecmath.Matrix4d;
-import javax.vecmath.Point3d;
+import math.matrix.Matrix4f;
+import math.point.Point3f;
+
 
 public interface Transformation {
-    Matrix4d getMatrix();
+    Matrix4f getMatrix();
 
-    default Point3d apply (Point3d point) {
-        Point3d result = new Point3d();
+    default Point3f apply(Point3f point) {
+        Point3f result = new Point3f();
         this.getMatrix().transform(point, result);
         return result;
     }
