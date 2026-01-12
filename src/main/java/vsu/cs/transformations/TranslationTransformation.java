@@ -1,24 +1,26 @@
 package vsu.cs.transformations;
 
-import javax.vecmath.Matrix4d;
-import javax.vecmath.Point3d;
+import math.matrix.Matrix4f;
+
 
 public class TranslationTransformation implements Transformation {
-    private final double tx, ty, tz;
+    private final float tx, ty, tz;
 
-    public TranslationTransformation(double tx, double ty, double tz) {
+    public TranslationTransformation(float tx, float ty, float tz) {
         this.tx = tx;
         this.ty = ty;
         this.tz = tz;
     }
 
     @Override
-    public Matrix4d getMatrix() {
-        return new Matrix4d(
-                1, 0, 0, tx,
-                0, 1, 0, ty,
-                0, 0, 1, tz,
-                0, 0, 0, 1
+    public Matrix4f getMatrix() {
+        return new Matrix4f(new float[][]
+                {
+                        {1, 0, 0, tx},
+                        {0, 1, 0, ty},
+                        {0, 0, 1, tz},
+                        {0, 0, 0, 1}
+                }
         );
     }
 }
