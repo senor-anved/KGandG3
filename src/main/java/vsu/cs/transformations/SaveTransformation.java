@@ -1,17 +1,19 @@
 package vsu.cs.transformations;
 
-import javax.vecmath.Matrix4d;
+
+import math.matrix.Matrix4f;
 
 
 public class SaveTransformation implements Transformation{
-    private final Matrix4d saveCondition;
+    private final Matrix4f saveCondition;
 
-    public SaveTransformation(Matrix4d matrix) {
-        this.saveCondition = (Matrix4d) matrix.clone();
+    public SaveTransformation(Matrix4f matrix) {
+
+        this.saveCondition = matrix.copy(matrix);  // = (Matrix4f) matrix.clone();
     }
 
     @Override
-    public Matrix4d getMatrix() {
-        return (Matrix4d) this.saveCondition.clone();
+    public Matrix4f getMatrix() {
+        return new Matrix4f(this.saveCondition.copy());
     }
 }
