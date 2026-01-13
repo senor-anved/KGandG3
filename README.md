@@ -9,21 +9,21 @@
 import vsu.cs.AffineBuilder;
 import vsu.cs.transformations.Transformation;
 
-import javax.vecmath.Point3d;
+import math.point.Point3f;
 //Способ 1: непосредственное применение к точке
-Point3d point = new Point3d(1, 1, 1);
-Point3d result = new AffineBuilder()
+Point3f point = new Point3f(1, 1, 1);
+Point3f result = new AffineBuilder()
         .translate(10, 5, 0)
         .rotateZ(Math.PI / 4)
         .scale(2, 1, 1).build().apply(point);
 
 //Способ 2: создание трансформации для многократного использования
-Point3d point = new Point3d(1, 1, 1);
+Point3f point = new Point3f(1, 1, 1);
 Transformation result = new AffineBuilder()
         .translate(10, 5, 0)
         .rotateZ(Math.PI / 4)
         .scale(2, 1, 1).build();
-Point3d pointRes = result.apply(point);
+Point3f pointRes = result.apply(point);
 ~~~
 ## Преобразования
 ### Масштабирование
@@ -58,17 +58,20 @@ Point3d pointRes = result.apply(point);
 ~~~
 
 ### Комбинирование преобразований
-~~~java
-Transformation transformation = new AffineBuilder()
-    .translate(5, 0, 0)
-    .rotateY(Math.PI / 4)
-    .scale(2, 1, 1)
-    .rotateZ(Math.PI / 6)
-    .translate(0, 3, 0)
-    .transform(point);
 
-Point3d result = transformation.apply(new Point3d(x, y, z));
-Matrix4d resultMatrix = transformation.getMatrix();
+~~~java
+import math.matrix.Matrix4f;
+
+Transformation transformation = new AffineBuilder()
+        .translate(5, 0, 0)
+        .rotateY(Math.PI / 4)
+        .scale(2, 1, 1)
+        .rotateZ(Math.PI / 6)
+        .translate(0, 3, 0)
+        .transform(point);
+
+Point3f result = transformation.apply(new Point3f(x, y, z));
+Matrix4f resultMatrix = transformation.getMatrix();
 ~~~
 
 ### Сохранение и восстановление состояния билдера
