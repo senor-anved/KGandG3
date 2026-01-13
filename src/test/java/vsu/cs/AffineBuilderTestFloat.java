@@ -3,8 +3,6 @@ package vsu.cs;
 import org.junit.jupiter.api.Test;
 import static junit.framework.Assert.*;
 
-import javax.vecmath.Matrix4d;
-import javax.vecmath.Point3d;
 import math.matrix.Matrix4f;
 import math.point.Point3f;
 
@@ -12,16 +10,16 @@ import vsu.cs.transformations.*;
 
 
 public class AffineBuilderTestFloat {
-    private static final double EPSILON = 1E-10;
+    private static final double EPSILON = 1E-6F;
 
     @Test
     void testScaleX() {
         Point3f point = new Point3f(2, 3, 4);
         Transformation transformation = new AffineBuilder().scaleX(5).build();
         Point3f result = transformation.apply(point);
-        assertEquals(10, result.x, EPSILON);
+        assertEquals(10, result.getX(), EPSILON);
         assertEquals(3, result.getY(), EPSILON);
-        assertEquals(4, result.z, EPSILON);
+        assertEquals(4, result.getZ(), EPSILON);
     }
 
     @Test
@@ -31,7 +29,7 @@ public class AffineBuilderTestFloat {
         Point3f result = transformation.apply(point);
         assertEquals(2, result.getX(), EPSILON);
         assertEquals(15, result.getY(), EPSILON);
-        assertEquals(4, result.z, EPSILON);
+        assertEquals(4, result.getZ(), EPSILON);
     }
 
     @Test
@@ -41,7 +39,7 @@ public class AffineBuilderTestFloat {
         Point3f result = transformation.apply(point);
         assertEquals(2, result.getX(), EPSILON);
         assertEquals(3, result.getY(), EPSILON);
-        assertEquals(20, result.z, EPSILON);
+        assertEquals(20, result.getZ(), EPSILON);
     }
 
     @Test
@@ -51,7 +49,7 @@ public class AffineBuilderTestFloat {
         Point3f result = transformation.apply(point);
         assertEquals(5, result.getX(), EPSILON);
         assertEquals(10, result.getY(), EPSILON);
-        assertEquals(15,  result.z, EPSILON);
+        assertEquals(15,  result.getZ(), EPSILON);
     }
 
     @Test
@@ -61,89 +59,89 @@ public class AffineBuilderTestFloat {
         Point3f result = transformation.apply(point);
         assertEquals(0, result.getX(), EPSILON);
         assertEquals(0, result.getY(), EPSILON);
-        assertEquals(0, result.z, EPSILON);
+        assertEquals(0, result.getZ(), EPSILON);
     }
 
     @Test
     void testRotateOnX() {
         Point3f point = new Point3f(0, 1, 0);
-        Transformation transformation = new AffineBuilder().rotateX(Math.PI/2).build();
+        Transformation transformation = new AffineBuilder().rotateX((float) (Math.PI/2)).build();
         Point3f result = transformation.apply(point);
         assertEquals(0, result.getX(), EPSILON);
         assertEquals(0, result.getY(), EPSILON);
-        assertEquals(-1, result.z, EPSILON);
+        assertEquals(-1, result.getZ(), EPSILON);
     }
 
     @Test
     void testRotateOnXQuat() {
         Point3f point = new Point3f(0, 1, 0);
-        Transformation transformation = new AffineBuilder().rotateXQuat(Math.PI / 2).build();
+        Transformation transformation = new AffineBuilder().rotateXQuat((float) (Math.PI / 2)).build();
         Point3f result = transformation.apply(point);
         assertEquals(0, result.getX(), EPSILON);
         assertEquals(0, result.getY(), EPSILON);
-        assertEquals(-1, result.z, EPSILON);
+        assertEquals(-1, result.getZ(), EPSILON);
     }
 
     @Test
     void testRotateOnY() {
         Point3f point = new Point3f(0, 0, 1);
-        Transformation transformation = new AffineBuilder().rotateY(Math.PI/2).build();
+        Transformation transformation = new AffineBuilder().rotateY((float) (Math.PI/2)).build();
         Point3f result = transformation.apply(point);
         assertEquals(1, result.getX(), EPSILON);
         assertEquals(0, result.getY(), EPSILON);
-        assertEquals(0, result.z, EPSILON);
+        assertEquals(0, result.getZ(), EPSILON);
     }
 
     @Test
     void testRotateOnYQuat() {
         Point3f point = new Point3f(0, 0, 1);
-        Transformation transformation = new AffineBuilder().rotateYQuat(Math.PI/2).build();
+        Transformation transformation = new AffineBuilder().rotateYQuat((float) (Math.PI/2)).build();
         Point3f result = transformation.apply(point);
         assertEquals(1, result.getX(), EPSILON);
         assertEquals(0, result.getY(), EPSILON);
-        assertEquals(0, result.z, EPSILON);
+        assertEquals(0, result.getZ(), EPSILON);
     }
 
     @Test
     void testRotateOnZ() {
         Point3f point = new Point3f(1, 0, 0);
-        Transformation transformation = new AffineBuilder().rotateZ(Math.PI/2).build();
+        Transformation transformation = new AffineBuilder().rotateZ((float) (Math.PI/2)).build();
         Point3f result = transformation.apply(point);
         assertEquals(0, result.getX(), EPSILON);
         assertEquals(-1, result.getY(), EPSILON);
-        assertEquals(0, result.z, EPSILON);
+        assertEquals(0, result.getZ(), EPSILON);
     }
 
     @Test
     void testRotateOnZQuat() {
         Point3f point = new Point3f(1, 0, 0);
-        Transformation transformation = new AffineBuilder().rotateZQuat(Math.PI/2).build();
+        Transformation transformation = new AffineBuilder().rotateZQuat((float) (Math.PI/2)).build();
         Point3f result = transformation.apply(point);
         assertEquals(0, result.getX(), EPSILON);
         assertEquals(-1, result.getY(), EPSILON);
-        assertEquals(0, result.z, EPSILON);
+        assertEquals(0, result.getZ(), EPSILON);
     }
 
     @Test
     void testVerySmallAngles() {
         Point3f point = new Point3f(1, 0, 0);
-        Transformation transformation = new AffineBuilder().rotateX(0.001).rotateY(0.001).rotate(Axis.Z, 0.001).build();
+        Transformation transformation = new AffineBuilder().rotateX(0.001F).rotateY(0.001F).rotate(Axis.Z, 0.001F).build();
         Point3f result = transformation.apply(point);
 
         assertTrue(Math.abs(result.getX() - 1) < 0.01);
         assertTrue(Math.abs(result.getY()) < 0.01);
-        assertTrue(Math.abs(result.z) < 0.01);
+        assertTrue(Math.abs(result.getZ()) < 0.01);
     }
 
     @Test
     void testLargeAngles() {
         Point3f point = new Point3f(1, 0, 0);
-        Transformation transformation = new AffineBuilder().rotateX(Math.PI*3).rotateY(Math.PI * 2).build();
+        Transformation transformation = new AffineBuilder().rotateX((float) (Math.PI*3)).rotateY((float) (Math.PI * 2)).build();
         Point3f result = transformation.apply(point);
 
         assertFalse(Double.isNaN(result.getX()));
         assertFalse(Double.isNaN(result.getY()));
-        assertFalse(Double.isNaN(result.z));
+        assertFalse(Double.isNaN(result.getZ()));
     }
 
     @Test
@@ -154,7 +152,7 @@ public class AffineBuilderTestFloat {
 
         assertEquals(12, result.getX(), EPSILON);
         assertEquals(12, result.getY(), EPSILON);
-        assertEquals(12, result.z, EPSILON);
+        assertEquals(12, result.getZ(), EPSILON);
     }
 
     @Test
@@ -165,7 +163,7 @@ public class AffineBuilderTestFloat {
 
         assertEquals(22, result.getX(), EPSILON);
         assertEquals(22, result.getY(), EPSILON);
-        assertEquals(22, result.z, EPSILON);
+        assertEquals(22, result.getZ(), EPSILON);
     }
 
     @Test
@@ -174,9 +172,9 @@ public class AffineBuilderTestFloat {
 
         Transformation transformation = new AffineBuilder()
                 .translate(5, 10, 15)
-                .rotateX(Math.PI / 4)
-                .rotateY(Math.PI / 3)
-                .scale(2, 0.5, 3)
+                .rotateX((float) (Math.PI / 4))
+                .rotateY((float) (Math.PI / 3))
+                .scale(2, 0.5F, 3)
                 .translate(-1, -2, -3)
                 .build();
 
@@ -184,7 +182,7 @@ public class AffineBuilderTestFloat {
 
         assertFalse(Double.isNaN(result.getX()));
         assertFalse(Double.isNaN(result.getY()));
-        assertFalse(Double.isNaN(result.z));
+        assertFalse(Double.isNaN(result.getZ()));
     }
 
     @Test
@@ -195,13 +193,13 @@ public class AffineBuilderTestFloat {
                 .scaleX(2)
                 .scaleY(3)
                 .scaleZ(4)
-                .scaleUniform(0.5)
+                .scaleUniform(0.5F)
                 .build();
         Point3f result = transformation.apply(point);
 
         assertEquals(2, result.getX(), EPSILON);  // 2 * 2 * 0.5 = 2
         assertEquals(4.5, result.getY(), EPSILON); // 3 * 3 * 0.5 = 4.5
-        assertEquals(8, result.z, EPSILON);   // 4 * 4 * 0.5 = 8
+        assertEquals(8, result.getZ(), EPSILON);   // 4 * 4 * 0.5 = 8
     }
 
     @Test
@@ -209,17 +207,17 @@ public class AffineBuilderTestFloat {
         Point3f point = new Point3f(2, 3, 4);
 
         Transformation transformation = new AffineBuilder()
-                .rotateX(Math.PI / 3)
-                .rotateY(Math.PI / 4)
-                .rotateZ(Math.PI / 6)
+                .rotateX((float) Math.PI / 3)
+                .rotateY((float) Math.PI / 4)
+                .rotateZ((float) Math.PI / 6)
                 .build();
 
         Point3f matrixResult = transformation.apply(point);
 
         Transformation transformation1 = new AffineBuilder()
-                .rotateXQuat(Math.PI / 3)
-                .rotateYQuat(Math.PI / 4)
-                .rotateZQuat(Math.PI / 6)
+                .rotateXQuat((float) (Math.PI / 3))
+                .rotateYQuat((float) (Math.PI / 4))
+                .rotateZQuat((float) (Math.PI / 6))
                 .build();
 
         Point3f quatResult = transformation1.apply(point);
@@ -235,8 +233,8 @@ public class AffineBuilderTestFloat {
         Point3f result = new AffineBuilder().build().apply(point);
 
         assertEquals(1, result.getX(), EPSILON);
-        assertEquals(2, result.y, EPSILON);
-        assertEquals(3, result.z, EPSILON);
+        assertEquals(2, result.getY(), EPSILON);
+        assertEquals(3, result.getZ(), EPSILON);
     }
 
     @Test
@@ -251,9 +249,9 @@ public class AffineBuilderTestFloat {
         Point3f viaMatrix = new Point3f();
         composite.getMatrix().transform(point, viaMatrix);
 
-        assertEquals(viaApply.x, viaMatrix.x, EPSILON);
-        assertEquals(viaApply.y, viaMatrix.y, EPSILON);
-        assertEquals(viaApply.z, viaMatrix.z, EPSILON);
+        assertEquals(viaApply.getX(), viaMatrix.getX(), EPSILON);
+        assertEquals(viaApply.getY(), viaMatrix.getY(), EPSILON);
+        assertEquals(viaApply.getZ(), viaMatrix.getZ(), EPSILON);
     }
 
     @Test
@@ -264,7 +262,7 @@ public class AffineBuilderTestFloat {
 
         assertEquals(1, result.getX(), EPSILON);
         assertEquals(2, result.getY(), EPSILON);
-        assertEquals(3, result.z, EPSILON);
+        assertEquals(3, result.getZ(), EPSILON);
     }
 
     @Test
