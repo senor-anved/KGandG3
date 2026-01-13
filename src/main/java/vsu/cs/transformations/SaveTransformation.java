@@ -8,7 +8,6 @@ public class SaveTransformation implements Transformation{
     private final Matrix4f saveCondition;
 
     public SaveTransformation(Matrix4f matrix) {
-
         this.saveCondition = matrix.copy(matrix);  // = (Matrix4f) matrix.clone();
     }
 
