@@ -7,11 +7,11 @@ import math.quaternion.Quat4f;
 public class RotateTransformationOnQuad implements Transformation {
     private final Quat4f rotation;
 
-    public RotateTransformationOnQuad(Axis axis, double angle) {
+    public RotateTransformationOnQuad(Axis axis, float angle) {
         this.rotation = createRotationQuad(axis, angle);
     }
 
-    private Quat4f createRotationQuad(Axis axis, double angle) {
+    private Quat4f createRotationQuad(Axis axis, float angle) {
         switch (axis) {
             case X:
                 return new Quat4f(

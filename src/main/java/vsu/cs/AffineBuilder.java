@@ -9,13 +9,13 @@ public class AffineBuilder implements AffineBuilderInterface {
         this.composite = new CompositeTransformation();
     }
 
-    public AffineBuilder scale(double sx, double sy, double sz) {
+    public AffineBuilder scale(float sx, float sy, float sz) {
         composite.add(new ScaleTransformation(sx, sy, sz));
         return this;
     }
 
     @Override
-    public AffineBuilder scale(Axis axis, double value) {
+    public AffineBuilder scale(Axis axis, float value) {
         switch (axis) {
             case X -> this.scaleX(value);
             case Y -> this.scaleY(value);
@@ -26,67 +26,67 @@ public class AffineBuilder implements AffineBuilderInterface {
     }
 
     @Override
-    public AffineBuilder scaleX(double scaleX) {
+    public AffineBuilder scaleX(float scaleX) {
         composite.add(new ScaleTransformation(scaleX, 1, 1));
         return this;
     }
 
     @Override
-    public AffineBuilder scaleY(double scaleY) {
+    public AffineBuilder scaleY(float scaleY) {
         composite.add(new ScaleTransformation(1, scaleY, 1));
         return this;
     }
 
     @Override
-    public AffineBuilder scaleZ(double scaleZ) {
+    public AffineBuilder scaleZ(float scaleZ) {
         composite.add(new ScaleTransformation(1, 1, scaleZ));
         return this;
     }
 
     @Override
-    public AffineBuilder scaleUniform(double uniformScale) {
+    public AffineBuilder scaleUniform(float uniformScale) {
         composite.add(new ScaleTransformation(uniformScale));
         return this;
     }
 
     @Override
-    public AffineBuilder rotateX(double rotateX) {
+    public AffineBuilder rotateX(float rotateX) {
         composite.add(new RotateTransformation(Axis.X, rotateX));
         return this;
     }
 
     @Override
-    public AffineBuilder rotateXQuat(double rotateX) {
+    public AffineBuilder rotateXQuat(float rotateX) {
         composite.add(new RotateTransformationOnQuad(Axis.X, rotateX));
         return this;
     }
 
     @Override
-    public AffineBuilder rotateY(double rotateY) {
+    public AffineBuilder rotateY(float rotateY) {
         composite.add(new RotateTransformation(Axis.Y, rotateY));
         return this;
     }
 
     @Override
-    public AffineBuilder rotateYQuat(double rotateY) {
+    public AffineBuilder rotateYQuat(float rotateY) {
         composite.add(new RotateTransformationOnQuad(Axis.Y, rotateY));
         return this;
     }
 
     @Override
-    public AffineBuilder rotateZ(double rotateZ) {
+    public AffineBuilder rotateZ(float rotateZ) {
         composite.add(new RotateTransformation(Axis.Z, rotateZ));
         return this;
     }
 
     @Override
-    public AffineBuilder rotateZQuat(double rotateZ) {
+    public AffineBuilder rotateZQuat(float rotateZ) {
         composite.add(new RotateTransformationOnQuad(Axis.Z, rotateZ));
         return this;
     }
 
     @Override
-    public AffineBuilder rotate(Axis axis, double rotate) {
+    public AffineBuilder rotate(Axis axis, float rotate) {
         switch (axis) {
             case X -> this.rotateX(rotate);
             case Y -> this.rotateY(rotate);
@@ -97,7 +97,7 @@ public class AffineBuilder implements AffineBuilderInterface {
     }
 
     @Override
-    public AffineBuilder rotateQuat(Axis axis, double rotate) {
+    public AffineBuilder rotateQuat(Axis axis, float rotate) {
             switch (axis) {
                 case X -> this.rotateXQuat(rotate);
                 case Y -> this.rotateYQuat(rotate);
@@ -108,25 +108,25 @@ public class AffineBuilder implements AffineBuilderInterface {
     }
 
     @Override
-    public AffineBuilder translateX(double translateX) {
+    public AffineBuilder translateX(float translateX) {
         composite.add(new TranslationTransformation(translateX, 0, 0));
         return this;
     }
 
     @Override
-    public AffineBuilder translateY(double translateY) {
+    public AffineBuilder translateY(float translateY) {
        composite.add(new TranslationTransformation(0, translateY, 0));
        return this;
     }
 
     @Override
-    public AffineBuilder translateZ(double translateZ) {
+    public AffineBuilder translateZ(float translateZ) {
         composite.add(new TranslationTransformation(0, 0, translateZ));
         return this;
     }
 
     @Override
-    public AffineBuilder translate(Axis axis, double value) {
+    public AffineBuilder translate(Axis axis, float value) {
         switch (axis) {
             case X -> this.translateX(value);
             case Y -> this.translateY(value);
@@ -137,7 +137,7 @@ public class AffineBuilder implements AffineBuilderInterface {
     }
 
     @Override
-    public AffineBuilder translate(double tx, double ty, double tz) {
+    public AffineBuilder translate(float tx, float ty, float tz) {
         composite.add(new TranslationTransformation(tx, ty, tz));
         return this;
     }
